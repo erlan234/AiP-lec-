@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="/stylesheets/style.css"> <!-- Если есть стили -->
+</head>
+<body>
+  <h1>Регистрация нового пользователя</h1>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 15px;">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <form method="POST" action="/register">
+    <div>
+      <label for="username">Логин:</label><br>
+      <input type="text" id="username" name="username" required>
+    </div>
+    <br>
+    <div>
+      <label for="password">Пароль:</label><br>
+      <input type="password" id="password" name="password" required>
+    </div>
+    <br>
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+
+  <p><a href="/">Вернуться на главную</a></p>
+</body>
+</html>

@@ -8,9 +8,7 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Express' });
 });
 
-// --- НОВОЕ ИЗ ПУНКТА 9.2 ---
-// Тестовый маршрут для проверки сессий. 
-// ВАЖНО: он должен быть ДО маршрута /:id !
+// --- ТЕСТОВЫЙ МАРШРУТ СЕССИЙ ---
 router.get('/test-session', function(req, res, next) {
   if (req.session.views) {
     req.session.views++;
@@ -19,7 +17,12 @@ router.get('/test-session', function(req, res, next) {
   }
   res.send(`Вы посетили эту страницу ${req.session.views} раз(а).`);
 });
-// ---------------------------
+
+// --- НОВОЕ ИЗ ПУНКТА 10.1 (Страница регистрации) ---
+// ОБЯЗАТЕЛЬНО ДО /:id !
+router.get('/register', function(req, res, next) {
+  res.render('register', { error: null });
+});
 
 /* ДИНАМИЧЕСКИЙ МАРШРУТ (чистый код) */
 router.get('/:id', async function(req, res, next) {
